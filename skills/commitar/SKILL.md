@@ -12,9 +12,18 @@ Use esta skill para criar commits locais de implementação ou checkpoints.
 Um pedido apenas de mensagem usa `gerar-msg-commit` e não cria commit.
 Não faça push, crie PR, use amend ou reescreva histórico neste fluxo.
 
+Durante uma implementação, crie autonomamente commits locais, inclusive
+múltiplos checkpoints, quando forem úteis para versionamento e recuperação,
+sem pedir aprovação para cada checkpoint. Não é necessário esperar a implementação completa ou os testes
+passarem: identifique etapas incompletas e relate testes pendentes ou com falha.
+A quantidade e o momento dos commits ficam a critério do agente; não crie
+checkpoints sem mudanças apropriadas.
+
 1. Confira repositório, branch, worktree e `git status`; examine as mudanças
    relevantes. Prefira uma branch e worktree próprios para tarefas que se
-   beneficiem de isolamento. Preserve alterações preexistentes e não as
+   beneficiem de isolamento. Para trabalho que precise sobreviver a reinícios,
+   prefira um diretório persistente acessível; use `/tmp` apenas para trabalho
+   comprovadamente descartável. Preserve alterações preexistentes e não as
    transfira para outro worktree sem autorização.
 2. Verifique o index antes de adicionar arquivos. Se houver mudanças staged,
    use exclusivamente o que já está staged: não acrescente mudanças unstaged
@@ -39,3 +48,15 @@ Não faça push, crie PR, use amend ou reescreva histórico neste fluxo.
 Não descarte alterações nem integre a branch de implementação sem autorização.
 Ao concluir a implementação, apresente as alterações e verificações e solicite
 aprovação antes de integrar à branch de destino.
+
+## Finalização do worktree
+
+Após a integração aprovada, confira que o worktree pertence à tarefa, que a
+branch está totalmente integrada à branch de destino e que não há trabalho a
+preservar. Inspecione também arquivos não rastreados e ignorados: um `git status`
+limpo não garante a ausência de arquivos ignorados. Se houver dados locais de valor ou origem incerta,
+preserve-os e informe o impedimento. Se o worktree contiver apenas arquivos
+versionados integrados e artefatos reconhecidamente descartáveis da tarefa,
+remova-o com `git worktree remove` e remova a branch local da tarefa com
+`git branch -d`. Não use remoção forçada nem apague branches alheias. Se a
+integração não puder ser comprovada pelo histórico, preserve a branch e informe.
