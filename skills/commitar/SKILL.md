@@ -53,7 +53,7 @@ a critério do agente, sem commits para etapas que não justifiquem checkpoint.
    diferente indicado pelo usuário; se houver segredos ou artefatos indevidos,
    interrompa e informe. Não crie commit se não houver mudanças apropriadas.
 5. Confira o diff staged completo. Use `gerar-msg-commit` para criar uma
-   mensagem em português baseada nesse diff; identifique etapas incompletas.
+   mensagem baseada nesse diff e escolher o idioma; identifique etapas incompletas.
    Crie o commit local e confira o resultado. Informe branch, identificador do
    commit e testes pendentes ou com falha no relato da tarefa.
 
