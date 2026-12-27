@@ -1,11 +1,12 @@
 
 # Commits locais de implementação
 
-Durante uma implementação, o agente pode criar commits locais intermediários
-quando ajudarem no versionamento ou na recuperação de etapas. Use a skill
-`commitar`, que utiliza `gerar-msg-commit` para preparar a mensagem. Isso vale
-independentemente do modo da sessão. Um pedido de apenas gerar mensagem usa
-`gerar-msg-commit` e não autoriza criar um commit.
+Durante uma implementação contínua, o agente pode criar commits locais
+intermediários quando houver benefício concreto para versionar ou recuperar
+etapas. Não crie commits automáticos apenas por concluir uma alteração pontual
+ou cada passo. Use a skill `commitar` para checkpoints ou quando o usuário
+pedir explicitamente um commit ou invocar a skill. Um pedido de apenas gerar
+mensagem usa `gerar-msg-commit` e não autoriza criar um commit.
 
 Por padrão, trabalhe em uma branch própria no checkout existente, com uma
 implementação ativa por repositório, para preservar o fluxo local de testes e

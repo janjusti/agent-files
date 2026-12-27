@@ -1,9 +1,8 @@
 ---
 name: commitar
 description: >-
-  Cria commits locais para implementação e checkpoints, sem push. Use quando
-  um commit local for solicitado ou ajudar no versionamento de uma tarefa.
-  Usa gerar-msg-commit para preparar a mensagem.
+  Cria commits locais, sem push, quando solicitados ou como checkpoints úteis
+  de uma implementação contínua. Usa gerar-msg-commit para preparar a mensagem.
 ---
 
 # Commit local
@@ -12,13 +11,14 @@ Use esta skill para criar commits locais de implementação ou checkpoints.
 Um pedido apenas de mensagem usa `gerar-msg-commit` e não cria commit.
 Não faça push, crie PR, use amend ou reescreva histórico neste fluxo.
 
-Durante uma implementação, crie autonomamente commits locais, inclusive
-múltiplos checkpoints, quando forem úteis para versionamento e recuperação,
-sem pedir aprovação para cada checkpoint. Não é necessário esperar a
-implementação completa ou os testes passarem: identifique etapas incompletas e
-relate testes pendentes ou com falha.
-A quantidade e o momento dos commits ficam a critério do agente; não crie
-checkpoints sem mudanças apropriadas.
+Em uma implementação contínua, avalie se checkpoints intermediários trazem
+benefício concreto para versionamento ou recuperação. Quando trouxerem, crie
+os commits locais necessários autonomamente, inclusive múltiplos checkpoints,
+sem pedir aprovação para cada um. Não crie commit automático apenas por concluir
+uma alteração pontual, uma etapa ou a implementação; aguarde pedido explícito
+ou invocação da skill. Checkpoints podem estar incompletos: identifique isso na
+mensagem e relate testes pendentes ou com falha. A quantidade e o momento ficam
+a critério do agente, sem commits para etapas que não justifiquem checkpoint.
 
 1. Confira repositório, branch, checkout e `git status`. Para uma implementação
    nova, por padrão use uma branch própria no checkout existente, com uma
