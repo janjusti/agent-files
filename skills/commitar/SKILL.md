@@ -14,17 +14,29 @@ Não faça push, crie PR, use amend ou reescreva histórico neste fluxo.
 
 Durante uma implementação, crie autonomamente commits locais, inclusive
 múltiplos checkpoints, quando forem úteis para versionamento e recuperação,
-sem pedir aprovação para cada checkpoint. Não é necessário esperar a implementação completa ou os testes
-passarem: identifique etapas incompletas e relate testes pendentes ou com falha.
+sem pedir aprovação para cada checkpoint. Não é necessário esperar a
+implementação completa ou os testes passarem: identifique etapas incompletas e
+relate testes pendentes ou com falha.
 A quantidade e o momento dos commits ficam a critério do agente; não crie
 checkpoints sem mudanças apropriadas.
 
-1. Confira repositório, branch, worktree e `git status`; examine as mudanças
-   relevantes. Prefira uma branch e worktree próprios para tarefas que se
-   beneficiem de isolamento. Para trabalho que precise sobreviver a reinícios,
-   prefira um diretório persistente acessível; use `/tmp` apenas para trabalho
-   comprovadamente descartável. Preserve alterações preexistentes e não as
-   transfira para outro worktree sem autorização.
+1. Confira repositório, branch, checkout e `git status`. Para uma implementação
+   nova, por padrão use uma branch própria no checkout existente, com uma
+   implementação ativa por repositório. Em um pedido apenas de commit, preserve
+   a branch e a seleção existentes. Antes de trocar de branch, avalie alterações locais e outros
+   processos que usem os arquivos; preserve o contexto e não transfira mudanças
+   preexistentes sem autorização. Se não for seguro trabalhar ali, use isolamento
+   adequado ou informe o impedimento.
+
+   Use worktree separado quando paralelismo ou outro motivo concreto justificar
+   isolamento. Prefira um diretório persistente fora do checkout, respeitando
+   orientações do usuário ou projeto; quando viável, use uma pasta irmã como
+   `<repositório>.worktrees/<tarefa>`, sem sobrescrever caminhos existentes.
+   Reserve `/tmp` para trabalho descartável. Para testar uma aplicação nesse
+   worktree, confira se os serviços observam seus arquivos e se portas, nomes,
+   volumes e dados permitem convivência segura. Prefira mecanismos existentes;
+   se necessário, avalie configuração local temporária. Se não for possível
+   testar isoladamente, informe a limitação e valide de outra forma adequada.
 2. Verifique o index antes de adicionar arquivos. Se houver mudanças staged,
    use exclusivamente o que já está staged: não acrescente mudanças unstaged
    ou arquivos novos. A seleção pode ter sido feita manualmente pelo usuário;
@@ -49,14 +61,19 @@ Não descarte alterações nem integre a branch de implementação sem autoriza�
 Ao concluir a implementação, apresente as alterações e verificações e solicite
 aprovação antes de integrar à branch de destino.
 
-## Finalização do worktree
+## Finalização da branch e do worktree
 
-Após a integração aprovada, confira que o worktree pertence à tarefa, que a
-branch está totalmente integrada à branch de destino e que não há trabalho a
-preservar. Inspecione também arquivos não rastreados e ignorados: um `git status`
-limpo não garante a ausência de arquivos ignorados. Se houver dados locais de valor ou origem incerta,
-preserve-os e informe o impedimento. Se o worktree contiver apenas arquivos
-versionados integrados e artefatos reconhecidamente descartáveis da tarefa,
+Após a integração aprovada, confira que a branch pertence à tarefa, está
+totalmente integrada à branch de destino e não tem trabalho a preservar.
+No checkout existente, depois de retornar com segurança à branch de destino,
+remova a branch local da tarefa com `git branch -d`.
+
+Se houver worktree próprio, confira também que ele pertence à tarefa. Inspecione
+arquivos não rastreados e ignorados: um `git status` limpo não garante a
+ausência de arquivos ignorados. Se houver dados locais de valor ou origem
+incerta, preserve-os e informe o impedimento. Se o worktree contiver apenas
+arquivos versionados integrados e artefatos reconhecidamente descartáveis da
+tarefa,
 remova-o com `git worktree remove` e remova a branch local da tarefa com
 `git branch -d`. Não use remoção forçada nem apague branches alheias. Se a
 integração não puder ser comprovada pelo histórico, preserve a branch e informe.

@@ -7,13 +7,14 @@ quando ajudarem no versionamento ou na recuperação de etapas. Use a skill
 independentemente do modo da sessão. Um pedido de apenas gerar mensagem usa
 `gerar-msg-commit` e não autoriza criar um commit.
 
-Para tarefas que se beneficiem de isolamento, prefira um worktree próprio em
-uma branch separada, baseada na branch de trabalho adequada. Respeite as
-alterações existentes. Em checkpoints automáticos, inclua apenas mudanças da
-tarefa cuja origem e escopo estejam claros; em pedidos explícitos de commit,
-siga a seleção definida pela skill `commitar`. Não transfira alterações preexistentes para outro
-worktree sem autorização. Se o isolamento não for viável, preserve o contexto
-existente e informe a limitação.
+Por padrão, trabalhe em uma branch própria no checkout existente, com uma
+implementação ativa por repositório, para preservar o fluxo local de testes e
+hot reload. Confira o estado do checkout antes de trocar de branch e preserve
+alterações existentes. Use worktree separado quando houver necessidade de
+paralelismo ou outro motivo concreto para isolamento, considerando a viabilidade
+de testar nesse ambiente. Siga a skill `commitar` para checkpoints e finalização.
+Não transfira alterações preexistentes para outro worktree sem autorização; se
+o fluxo escolhido não for viável, preserve o contexto e informe a limitação.
 
 Checkpoints podem representar etapas incompletas: identifique isso na mensagem
 e informe testes pendentes ou com falha. Não faça push neste fluxo. Não use
