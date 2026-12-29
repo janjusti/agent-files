@@ -1,6 +1,17 @@
 
 # Fluxo de implementação com Git
 
+Confira se a pasta pertence a um repositório Git, inclusive em um diretório pai.
+Se não pertencer e a tarefa puder ser feita sem Git, prossiga e informe que o
+trabalho não está versionado. Quando Git for necessário para o resultado pedido,
+pergunte se o usuário quer inicializar um repositório local ou indicar outro
+diretório; enquanto aguarda, avance no que não depender dessa escolha. Pode
+sugerir a inicialização quando o histórico trouxer benefício, sem bloquear o
+trabalho. Não inicialize um repositório sem autorização do usuário.
+Se não for possível verificar o estado do Git, informe a limitação sem presumir
+que o repositório não existe. A autorização para inicializar não autoriza, por
+si só, incluir arquivos ou criar um commit.
+
 Por padrão, trabalhe em uma branch própria no checkout existente, com uma
 implementação ativa por repositório, para preservar o fluxo local de testes e
 hot reload. Confira o estado do checkout antes de trocar de branch e preserve
@@ -17,8 +28,8 @@ usa `gerar-msg-commit` e não autoriza criar um commit.
 
 Não faça push neste fluxo. Não use amend, reescreva histórico existente,
 descarte mudanças ou integre a branch de implementação sem autorização. Ao
-concluir, apresente o resultado e validações; solicite aprovação antes de
-integrar à branch de destino.
+concluir, apresente o resultado e validações; quando houver branch de destino,
+solicite aprovação antes de integrar a implementação a ela.
 
 # Subagents
 

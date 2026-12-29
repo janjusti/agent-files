@@ -11,6 +11,13 @@ Use esta skill para criar commits locais de implementação ou checkpoints.
 Um pedido apenas de mensagem usa `gerar-msg-commit` e não cria commit.
 Não faça push, crie PR, use amend ou reescreva histórico neste fluxo.
 
+Se houver pedido de commit e o diretório não pertencer a um repositório Git,
+informe que não é possível criar o commit e pergunte se o usuário quer
+inicializar um repositório local ou indicar outro diretório, salvo se já tiver
+autorizado uma dessas opções. Não inicialize um repositório sem autorização.
+Continue o trabalho independente da escolha enquanto aguarda. Sem pedido de
+commit, a ausência de Git não torna obrigatória a criação de um repositório.
+
 Em uma implementação contínua, avalie se checkpoints intermediários trazem
 benefício concreto para versionamento ou recuperação. Quando trouxerem, crie
 os commits locais necessários autonomamente, inclusive múltiplos checkpoints,
