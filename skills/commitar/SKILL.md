@@ -63,21 +63,28 @@ aprovação antes de integrar à branch de destino.
 
 ## Finalização da branch e do worktree
 
-Após a integração aprovada, confira que a branch pertence à tarefa e não tem
-trabalho a preservar. Verifique se seu último commit é ancestral da branch de
-destino com `git merge-base --is-ancestor <branch-da-tarefa> <branch-de-destino>`.
-Se a verificação falhar ou não puder ser concluída, preserve a branch e informe:
+Após a integração aprovada, preserve a branch local por padrão. Ao finalizar uma
+implementação, confira as branches locais integradas à branch de destino. Se a
+lista parecer extensa, pode sugerir uma limpeza em lote, no máximo uma vez por
+conversa e sem interromper o trabalho em andamento. Apresente as candidatas para
+revisão; exclua da sugestão branches de origem incerta ou com trabalho a preservar.
+
+Remova branches somente com autorização para as branches identificadas. Antes de
+remover cada uma, confira sua origem, se há trabalho a preservar e se seu último
+commit é ancestral da branch de destino com
+`git merge-base --is-ancestor <branch-da-tarefa> <branch-de-destino>`. Se a
+verificação falhar ou não puder ser concluída, preserve a branch e informe:
 integrações por squash ou cherry-pick, por exemplo, podem incorporar mudanças
 sem preservar essa ancestralidade. A verificação comprova a relação no histórico,
 mas não que alterações posteriores tenham mantido todo o conteúdo integrado.
-No checkout existente, depois de retornar com segurança à branch de destino,
-remova a branch local da tarefa com `git branch -d`.
+Depois de retornar com segurança à branch de destino, use `git branch -d`.
+Não use remoção forçada nem apague branches alheias.
 
-Se houver worktree próprio, confira também que ele pertence à tarefa. Inspecione
-arquivos não rastreados e ignorados: um `git status` limpo não garante a
+Se houver worktree próprio, confira também que ele pertence à tarefa e que a
+ancestralidade da branch foi comprovada como descrito acima. Inspecione arquivos
+não rastreados e ignorados: um `git status` limpo não garante a
 ausência de arquivos ignorados. Se houver dados locais de valor ou origem
 incerta, preserve-os e informe o impedimento. Se o worktree contiver apenas
 arquivos versionados integrados e artefatos reconhecidamente descartáveis da
-tarefa,
-remova-o com `git worktree remove` e remova a branch local da tarefa com
-`git branch -d`. Não use remoção forçada nem apague branches alheias.
+tarefa, remova-o com `git worktree remove`. Preserve a branch local conforme
+as orientações acima.
