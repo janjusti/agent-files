@@ -36,3 +36,13 @@ Consulte `hc --skill`. Inicie cada CLI interativamente com `hc run --bg`, nome
 Confirme a entrega da tarefa inicial. Para acompanhar e obter o resultado,
 use `hc wait` e `hc read`. Após conferir o retorno, encerre e remova apenas
 os terminais que criou para a tarefa.
+
+
+## Esgotamento de cota
+
+Se um subagent ficar indisponível por esgotamento de cota, use o backup ou a
+ordem de backups já definidos pelo usuário. Se não houver backup definido ou
+os backups disponíveis também esgotarem a cota, pergunte ao usuário qual usar.
+Enquanto aguarda, continue o trabalho que não depender dessa escolha e preserve
+o contexto e os resultados já obtidos. Não troque de provedor ou modelo por conta
+própria nem repita tentativas de forma indefinida.
