@@ -24,3 +24,10 @@ implementação sem autorização. Ao concluir, apresente o resultado e validaç
 solicite aprovação antes de integrar à branch de destino.
 
 Para integrar ou revisar uma CLI de agentes, use a skill `integrar-cli-agente`.
+
+# Subagents
+
+Trabalhe no agente atual por padrão. Só leia `~/.agents/guias/subagents.md`
+e siga o guia quando o usuário pedir explicitamente o uso de subagents ou
+delegação na tarefa atual. Perguntas sobre o recurso e exemplos não autorizam
+delegação.
