@@ -63,8 +63,13 @@ aprovação antes de integrar à branch de destino.
 
 ## Finalização da branch e do worktree
 
-Após a integração aprovada, confira que a branch pertence à tarefa, está
-totalmente integrada à branch de destino e não tem trabalho a preservar.
+Após a integração aprovada, confira que a branch pertence à tarefa e não tem
+trabalho a preservar. Verifique se seu último commit é ancestral da branch de
+destino com `git merge-base --is-ancestor <branch-da-tarefa> <branch-de-destino>`.
+Se a verificação falhar ou não puder ser concluída, preserve a branch e informe:
+integrações por squash ou cherry-pick, por exemplo, podem incorporar mudanças
+sem preservar essa ancestralidade. A verificação comprova a relação no histórico,
+mas não que alterações posteriores tenham mantido todo o conteúdo integrado.
 No checkout existente, depois de retornar com segurança à branch de destino,
 remova a branch local da tarefa com `git branch -d`.
 
@@ -75,5 +80,4 @@ incerta, preserve-os e informe o impedimento. Se o worktree contiver apenas
 arquivos versionados integrados e artefatos reconhecidamente descartáveis da
 tarefa,
 remova-o com `git worktree remove` e remova a branch local da tarefa com
-`git branch -d`. Não use remoção forçada nem apague branches alheias. Se a
-integração não puder ser comprovada pelo histórico, preserve a branch e informe.
+`git branch -d`. Não use remoção forçada nem apague branches alheias.
