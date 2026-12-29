@@ -23,11 +23,6 @@ amend, reescreva histórico existente, descarte mudanças ou integre a branch de
 implementação sem autorização. Ao concluir, apresente o resultado e validações;
 solicite aprovação antes de integrar à branch de destino.
 
-Para integrar, reparar ou revisar a integração de uma CLI de agentes com a
-configuração compartilhada em `~/.agents`, use a skill `integrar-cli-agente`.
-O uso de uma CLI para executar uma tarefa, inclusive com subagents, não exige
-essa skill por si só.
-
 # Subagents
 
 Trabalhe no agente atual por padrão. Só leia `~/.agents/guias/subagents.md`
