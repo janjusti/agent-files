@@ -26,3 +26,15 @@ Trabalhe no agente atual por padrão. Só leia `~/.agents/guias/subagents.md`
 e siga o guia quando o usuário pedir explicitamente o uso de subagents ou
 delegação na tarefa atual. Perguntas sobre o recurso e exemplos não autorizam
 delegação.
+
+Quando o usuário solicitar subagents ou delegação, use a skill `herdr-canvas`
+para acompanhar o trabalho em um quadro adequado, salvo se o usuário dispensar
+o Canvas. Dimensione cards, dependências e verificações à tarefa; registre nos
+marcos relevantes responsabilidades, decisões, resultados e bloqueios para
+facilitar a retomada. Não presuma que o vínculo com um terminal salve o histórico
+ou os resultados do subagent. Para delegações simples, crie cards de verificação
+e ciclos quando agregarem valor, em vez de exigi-los por padrão.
+
+Se o Canvas estiver indisponível ou o quadro adequado for ambíguo, continue o
+trabalho possível com os meios acessíveis, preserve o contexto e informe a
+limitação. Esclareça o destino com o usuário quando necessário.
