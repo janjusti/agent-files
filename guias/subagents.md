@@ -4,12 +4,21 @@
 
 Use a CLI pedida ou, se omitida, a atual. Prefira subagents nativos quando
 atenderem ao pedido. Use `hc` para outra CLI, quando solicitado ou quando
-precisar de uma sessão independente para aplicar as opções pedidas.
+precisar de uma sessão independente para aplicar as opções pedidas, respeitando
+as permissões e restrições do ambiente. Ao usá-lo, consulte `hc --skill` e siga
+as orientações da versão instalada, respeitando as escolhas e os limites deste
+guia e do usuário. Para opções específicas não cobertas pelo manual, consulte a
+ajuda da CLI escolhida.
 
 Aplique modelo e esforço apenas à sessão delegada. Para cada opção omitida,
 mantenha o padrão do cliente de destino. Confira as opções na versão instalada.
 Se uma opção pedida estiver indisponível, informe a limitação e peça uma
 alternativa antes de substituí-la.
+
+Cada CLI precisa de autenticação, permissões e contexto adequados; não presuma
+que a sessão delegada herde o contexto ou as restrições do agente principal.
+Se o mecanismo escolhido não estiver disponível, use outro mecanismo permitido
+que atenda ao pedido ou informe a limitação, sem contornar restrições do ambiente.
 
 ## Divisão do trabalho
 
@@ -23,20 +32,23 @@ alternativa antes de substituí-la.
 - Confira os resultados e as alterações, resolva divergências e informe o que
   foi concluído e o que ficou pendente.
 
-## Sessões via hc
+## Acompanhamento no Canvas
 
-Consulte `hc --skill`. Inicie cada CLI interativamente com `hc run --bg`, nome
-único e `--cwd` explícito. Se necessário, resolva o executável com `command -v`.
+Use a skill `herdr-canvas` para acompanhar o trabalho em um quadro adequado,
+salvo se o usuário dispensar o Canvas. Dimensione cards, dependências e
+verificações à tarefa; registre nos marcos relevantes responsabilidades,
+decisões, resultados e bloqueios para facilitar a retomada. Não presuma que o
+vínculo com um terminal salve o histórico ou os resultados do subagent. Para
+delegações simples, crie cards de verificação e ciclos quando agregarem valor,
+em vez de exigi-los por padrão. Vincule um card ao terminal do agente apenas
+quando houver um endereço identificável; caso contrário, registre no card a
+responsabilidade e o resultado. Para este fluxo de delegação, estas orientações
+prevalecem sobre os padrões gerais da skill quanto à criação de verificações,
+ciclos e vínculos de terminal.
 
-- Inicie o Codex com `--no-daemon`. Para modelo e esforço, use `--model` e
-  `-c 'model_reasoning_effort="<nível>"'` quando pedidos.
-- No OpenCode interativo, use `/models` e confira a variante antes de enviar a tarefa.
-- No Antigravity (`agy`), use `--model` e `--effort` quando pedidos.
-
-Confirme a entrega da tarefa inicial. Para acompanhar e obter o resultado,
-use `hc wait` e `hc read`. Após conferir o retorno, encerre e remova apenas
-os terminais que criou para a tarefa.
-
+Se o Canvas estiver indisponível ou o quadro adequado for ambíguo, continue o
+trabalho possível com os meios acessíveis, preserve o contexto e informe a
+limitação. Esclareça o destino com o usuário quando necessário.
 
 ## Esgotamento de cota
 
