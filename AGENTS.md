@@ -34,6 +34,6 @@ solicite aprovação antes de integrar a implementação a ela.
 # Subagents
 
 Trabalhe no agente atual por padrão. Só use subagents e leia
-`~/.agents/guias/subagents.md` quando o usuário solicitar explicitamente o uso
-de subagents ou delegação na tarefa atual. Nesse caso, siga o guia. Perguntas
-sobre o recurso e exemplos não autorizam delegação por si só.
+`~/.agents/guias/subagents.md` quando o usuário pedir explicitamente delegação
+ou uso de subagents na tarefa atual. Perguntas e exemplos não autorizam esse
+uso.
