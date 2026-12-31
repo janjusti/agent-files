@@ -37,3 +37,8 @@ Trabalhe no agente atual por padrão. Só use subagents e leia
 `~/.agents/guias/subagents.md` quando o usuário pedir explicitamente delegação
 ou uso de subagents na tarefa atual. Perguntas e exemplos não autorizam esse
 uso.
+
+# Navegador
+
+Para ações de navegador, prefira `agent-browser` e siga a skill `agent-browser`
+antes de recorrer a Chromium do sistema, Playwright ou outra ferramenta.
