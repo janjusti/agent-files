@@ -107,9 +107,27 @@ pattern in the same pass:
 
 ## 5. Differential Visual QA Gate (5 Dimensions)
 
-Browser QA must not only verify "it works" — it must capture screenshots in a
-**stable state** (after animations settle, e.g., `wait 300-500ms`) across the
-same interactive states as the prototype and explicitly audit all 5 dimensions:
+Browser QA must not only verify "it works" — it must validate all 5 dimensions
+in a **stable state** (after animations settle, e.g., `wait 300-500ms`) **without
+wasting tokens on redundant screenshots**:
+
+1. **DOM/JS checks first (text before image):** run a short `agent-browser`
+   script that outputs a compact JSON verifying the objective parts of the 5
+   dimensions (`scrollWidth <= innerWidth` at `1440×900`, `1333×1080`, and
+   `390×844` when mobile applies; `getBoundingClientRect` alignment;
+   `getComputedStyle` for colors/borders/transitions; `checked`/`disabled`/
+   `hidden` states; and `agent-browser errors`). Only use screenshots for what
+   text cannot prove (hierarchy, perceived contrast, visual polish).
+2. **Truly differential screenshots:**
+   - **New feature / major layout:** capture the key states across required
+     viewports.
+   - **Incremental tweak / fix round:** capture and inspect **only** the
+     states/viewports touched by the change (e.g., 1 desktop + 1 mobile if
+     layout changed). Never re-read the same PNG twice in the same phase.
+3. **Delegated QA (when using subagents):** have the subagent run the
+   `agent-browser` script, fix objective failures (overflow, console errors,
+   misalignment) before reporting, and return only the compact JSON summary
+   plus paths to the 2–3 final screenshots for the coordinator's single pass.
 
 | # | Dimension | What to prove |
 |---|---|---|
@@ -117,7 +135,7 @@ same interactive states as the prototype and explicitly audit all 5 dimensions:
 | 2 | **Controls & Brand Color** | Checkboxes, radios, selects, inputs, and textareas in `:checked` and `:focus` without default browser or `@tailwindcss/forms` blue bleed. |
 | 3 | **Popovers, Menus & Icons** | All menus open: presence of icons, semantic colors, subtitles/hints, headers, and item order matching the design. |
 | 4 | **Cross-Region State** | Interactions that propagate to other regions (e.g., selection → preview in sidebar + dock; edit → return without locking collapse/filters). |
-| 5 | **Animations & Console** | `getComputedStyle` of key transitions, zero console errors (empty `agent-browser errors`), and real visual inspection of screenshots. |
+| 5 | **Animations & Console** | `getComputedStyle` of key transitions, zero console errors (empty `agent-browser errors`), and targeted visual inspection of final screenshots. |
 
 ---
 
