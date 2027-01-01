@@ -27,13 +27,14 @@ ou invocação da skill. Checkpoints podem estar incompletos: identifique isso n
 mensagem e relate testes pendentes ou com falha. A quantidade e o momento ficam
 a critério do agente, sem commits para etapas que não justifiquem checkpoint.
 
-1. Confira repositório, branch, checkout e `git status`. Para uma implementação
-   nova, por padrão use uma branch própria no checkout existente, com uma
-   implementação ativa por repositório. Em um pedido apenas de commit, preserve
-   a branch e a seleção existentes. Antes de trocar de branch, avalie alterações locais e outros
-   processos que usem os arquivos; preserve o contexto e não transfira mudanças
-   preexistentes sem autorização. Se não for seguro trabalhar ali, use isolamento
-   adequado ou informe o impedimento.
+1. Confira repositório, branch, checkout e `git status`. Por padrão, prossiga na
+   branch atual do checkout existente, com uma implementação ativa por
+   repositório. Crie uma branch própria somente quando a demanda claramente
+   precisar de mais de um commit (ou quando solicitado). Em um pedido apenas de
+   commit, preserve a branch e a seleção existentes. Antes de trocar de branch,
+   avalie alterações locais e outros processos que usem os arquivos; preserve o
+   contexto e não transfira mudanças preexistentes sem autorização. Se não for
+   seguro trabalhar ali, use isolamento adequado ou informe o impedimento.
 
    Use worktree separado quando paralelismo ou outro motivo concreto justificar
    isolamento. Prefira um diretório persistente fora do checkout, respeitando
@@ -64,9 +65,9 @@ a critério do agente, sem commits para etapas que não justifiquem checkpoint.
    Crie o commit local e confira o resultado. Informe branch, identificador do
    commit e testes pendentes ou com falha no relato da tarefa.
 
-Não descarte alterações nem integre a branch de implementação sem autorização.
-Ao concluir a implementação, apresente as alterações e verificações e solicite
-aprovação antes de integrar à branch de destino.
+Não descarte alterações nem integre uma branch de implementação sem autorização.
+Ao concluir a implementação, apresente as alterações e verificações e, quando
+houver branch própria, solicite aprovação antes de integrar à branch de destino.
 
 ## Finalização da branch e do worktree
 

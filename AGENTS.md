@@ -12,14 +12,15 @@ Se não for possível verificar o estado do Git, informe a limitação sem presu
 que o repositório não existe. A autorização para inicializar não autoriza, por
 si só, incluir arquivos ou criar um commit.
 
-Por padrão, trabalhe em uma branch própria no checkout existente, com uma
+Por padrão, trabalhe na branch atual do checkout existente, com uma
 implementação ativa por repositório, para preservar o fluxo local de testes e
-hot reload. Confira o estado do checkout antes de trocar de branch e preserve
-alterações existentes. Use worktree separado quando houver necessidade de
-paralelismo ou outro motivo concreto para isolamento, considerando a viabilidade
-de testar nesse ambiente. Não transfira alterações preexistentes para outro
-worktree sem autorização; se o fluxo não for viável, preserve o contexto e
-informe a limitação.
+hot reload. Crie uma branch própria somente quando a demanda claramente
+precisar de mais de um commit (ou quando solicitado pelo usuário). Confira o
+estado do checkout antes de trocar de branch e preserve alterações existentes.
+Use worktree separado quando houver necessidade de paralelismo ou outro motivo
+concreto para isolamento, considerando a viabilidade de testar nesse ambiente.
+Não transfira alterações preexistentes para outro worktree sem autorização; se
+o fluxo não for viável, preserve o contexto e informe a limitação.
 
 Use a skill `commitar` para checkpoints, pedidos explícitos de commit e
 finalização. Crie checkpoints automáticos apenas quando houver benefício
